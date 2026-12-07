@@ -34,7 +34,7 @@ A base original em `dados/pedidos_delivery.csv` foi preservada sem modificaçõe
 ## 4. Análise, Estatística e Visualizações
 No notebook `analise_perguntas_python.ipynb`, cada pergunta é respondida com código em `pandas`/`numpy`/`scipy`, tabelas resumo e visualizações gráficas (`matplotlib`):
 
-- **Dias da semana:** **Sábado** lidera o volume com **97 pedidos (21,6%)**, seguido por **Domingo** (**80 pedidos / 17,8%**) e **Sexta** (**73 pedidos / 16,2%**). **Segunda-feira** apresenta o menor volume (**42 pedidos / 9,3%**).
+- **Dias da semana:** **Sábado** lidera o volume com **97 pedidos (21,6%)**, seguido por **Sexta** (**77 pedidos / 17,1%**) e **Domingo** (**71 pedidos / 15,8%**). **Segunda-feira** apresenta o menor volume (**42 pedidos / 9,3%**).
 - **Categorias:** **Lanches** lidera em quantidade de pedidos (**118 pedidos**), enquanto **Pizzas** lidera em faturamento total (**R$ 8.031,50**), evidenciando a diferença entre volume de giro e receita gerada.
 - **Visualizações:** Os gráficos de volume por dia da semana, comparação entre quantidade de pedidos e faturamento por categoria e distribuição/comparação de valores por uso de cupom estão gerados e exibidos diretamente no notebook.
 
@@ -42,7 +42,7 @@ No notebook `analise_perguntas_python.ipynb`, cada pergunta é respondida com c�
 
 ## 5. Teste de Hipótese (Uso de Cupom vs. Valor do Pedido)
 - **Hipótese nula ($H_0$):** O valor gasto por pedido é igual entre clientes que usam cupom e clientes que não usam cupom.
-- **Hipótese alternativa ($H_1$):** O valor gasto por pedido é diferente entre clientes com cupom e sem cupom ($lpha = 0,05$).
+- **Hipótese alternativa ($H_1$):** O valor gasto por pedido é diferente entre clientes com cupom e sem cupom ($\alpha = 0,05$).
 - **Resultados descritivos e testes:**
   - **Com cupom ($n = 159$):** média de **R$ 73,66** e mediana de **R$ 72,83**.
   - **Sem cupom ($n = 291$):** média de **R$ 67,85** e mediana de **R$ 68,01**.
