@@ -1,40 +1,75 @@
 # Desafio 02 — Investigue uma Pergunta com Python
 
 ## Integrantes da Equipe
-- **Integrante 1:** Ana Clara Araújo
-- **Integrante 2:** Renato da Fonseca Oliveira
+- **Integrante 1 (50%):** Ana Clara Araújo
+- **Integrante 2 (50%):** Renato da Fonseca Oliveira
+
+---
 
 ## 1. A Base Escolhida
-Utilizamos a base `dados/pedidos_delivery.csv`, contendo **450 registros únicos** (451 linhas na base bruta original, incluindo 1 duplicata exata para demonstração de limpeza) e 9 colunas (`id_pedido`, `dia_semana`, `hora_pedido`, `categoria`, `usou_cupom`, `clima`, `valor_pedido_brl`, `tempo_entrega_min` e `avaliacao_cliente`). A base atende ao requisito mínimo de 300 linhas e permite investigar comportamento operacional, mix de produtos e efeito promocional no ticket dos pedidos.
+Utilizamos a base `dados/pedidos_delivery.csv`, contendo **450 registros únicos** (451 linhas na base bruta original, incluindo 1 duplicata exata para demonstração de limpeza) e 9 colunas (`id_pedido`, `dia_semana`, `hora_pedido`, `categoria`, `usou_cupom`, `clima`, `valor_pedido_brl`, `tempo_entrega_min` e `avaliacao_cliente`).
+
+A base atende ao requisito mínimo de 300 linhas e permite analisar o comportamento operacional de um serviço de delivery, o desempenho por categoria de produto e o impacto de cupons promocionais no valor gasto por pedido. A base original em `dados/pedidos_delivery.csv` foi mantida intacta, sem alterações.
+
+---
 
 ## 2. Perguntas Investigadas e Relevância para o Negócio
-1. **Em quais dias da semana o delivery recebe mais e menos pedidos?**  
-   *Importância:* Permite dimensionar turnos de cozinha, compras de insumos perecíveis e alocação de entregadores nos picos do fim de semana sem gerar gargalos nem ociosidade no início da semana.
-2. **Quais categorias vendem mais em quantidade e qual gera maior faturamento total?**  
-   *Importância:* Ajuda a equilibrar categorias de alto giro com categorias de maior ticket médio, orientando combos, destaques no cardápio e reposição de estoque.
-3. **Clientes que usam cupom gastam um valor diferente por pedido em relação aos que não usam cupom?**  
-   *Importância:* Avalia se cupons estão associados a pedidos de maior valor (por exemplo, exigindo valor mínimo ou incentivando itens adicionais), fornecendo base para decisões de marketing promocional.
+1. **Em quais dias da semana o delivery recebe mais e menos pedidos?**
+   - *Relevância:* Ajuda a dimensionar equipes de cozinha, escalas de entregadores e compras de insumos perecíveis nos picos do fim de semana, evitando gargalos operacionais e ociosidade em dias de menor movimento.
+2. **Quais categorias vendem mais em quantidade de pedidos e qual gera maior faturamento total?**
+   - *Relevância:* Permite equilibrar itens de alto giro com produtos de maior ticket médio, orientando promoções, combos, destaque no cardápio e reposição de estoque.
+3. **Clientes que usam cupom gastam um valor diferente por pedido em relação aos que não usam cupom?**
+   - *Relevância:* Verifica se o uso de cupom está associado a pedidos de maior valor (por exemplo, por regra de pedido mínimo ou adição de itens), apoiando decisões de campanha promocional com controle de margem.
+
+---
 
 ## 3. Preparação dos Dados
-A base original em `dados/pedidos_delivery.csv` foi preservada sem alterações. No notebook `analise_perguntas_python.ipynb`, realizamos:
-- Remoção de **1 linha duplicada**, restando **450 linhas**.
-- Tratamento de valores ausentes (`avaliacao_cliente` com 2 nulos e `tempo_entrega_min` com 1 nulo) por imputação pela **mediana**, preservando todas as observações sem distorção por valores extremos.
+A base original em `dados/pedidos_delivery.csv` foi preservada sem modificações. No notebook `analise_perguntas_python.ipynb`, realizamos:
+- **Verificação de estrutura e qualidade:** Checagem de tipos de dados, valores nulos e linhas duplicadas.
+- **Remoção de duplicatas:** Exclusão de **1 linha duplicada** exata, restando **450 pedidos únicos**.
+- **Tratamento de valores ausentes:** Imputação pela **mediana** em `avaliacao_cliente` (2 valores ausentes) e `tempo_entrega_min` (1 valor ausente), preservando todas as 450 observações sem distorção causada por valores extremos.
 
-## 4. Resumo dos Resultados, Estatística e Teste de Hipótese
-- **Dias da semana:** **Sábado** teve o maior volume (**97 pedidos**, **21,6%**), seguido por **Domingo** (**80 pedidos**, **17,8%**) e **Sexta** (**73 pedidos**, **16,2%**); **Segunda-feira** registrou o menor volume (**42 pedidos**, **9,3%**).
-- **Categorias:** **Lanches** liderou em quantidade de pedidos (**118 pedidos**), enquanto **Pizzas** liderou em faturamento total (**R$ 8031.50**).
-- **Teste de hipótese (Uso de Cupom vs. Valor do Pedido):**
-  - **Hipótese nula ($H_0$):** O valor médio do pedido é igual entre clientes com cupom e sem cupom.
-  - **Hipótese alternativa ($H_1$):** O valor médio do pedido é diferente entre os dois grupos ($lpha = 0,05$).
-  - **Resultados:** Clientes com cupom ($n = 159$) apresentaram média de **R$ 73.66** (mediana **R$ 72.83**), contra média de **R$ 67.85** (mediana **R$ 68.01**) para clientes sem cupom ($n = 291$). O teste *t* de Welch retornou **valor-p = 0.0067** (e o teste de Mann-Whitney retornou **valor-p = 0.0202**). Como **valor-p < 0,05**, rejeitamos $H_0$: há diferença estatisticamente significativa no valor dos pedidos entre os grupos.
+---
 
-## 5. Conclusões e Reflexão
-- **Conclusões:** Concentrar capacidade operacional nos fins de semana, destacar itens de maior ticket e usar cupons de forma direcionada (monitorando sempre a margem após o desconto) são caminhos práticos apoiados pelos dados.
-- **Python vs. Planilha:** Em Python (`pandas` e `scipy`), agregações, limpeza reproduzível, gráficos e testes estatísticos ficam documentados em código, permitindo reexecutar todo o fluxo em segundos com *"Reiniciar e executar tudo"*.
+## 4. Análise, Estatística e Visualizações
+No notebook `analise_perguntas_python.ipynb`, cada pergunta é respondida com código em `pandas`/`numpy`/`scipy`, tabelas resumo e visualizações gráficas (`matplotlib`):
 
-## Como Executar o Notebook
+- **Dias da semana:** **Sábado** lidera o volume com **97 pedidos (21,6%)**, seguido por **Domingo** (**80 pedidos / 17,8%**) e **Sexta** (**73 pedidos / 16,2%**). **Segunda-feira** apresenta o menor volume (**42 pedidos / 9,3%**).
+- **Categorias:** **Lanches** lidera em quantidade de pedidos (**118 pedidos**), enquanto **Pizzas** lidera em faturamento total (**R$ 8.031,50**), evidenciando a diferença entre volume de giro e receita gerada.
+- **Visualizações:** Os gráficos de volume por dia da semana, comparação entre quantidade de pedidos e faturamento por categoria e distribuição/comparação de valores por uso de cupom estão gerados e exibidos diretamente no notebook.
+
+---
+
+## 5. Teste de Hipótese (Uso de Cupom vs. Valor do Pedido)
+- **Hipótese nula ($H_0$):** O valor gasto por pedido é igual entre clientes que usam cupom e clientes que não usam cupom.
+- **Hipótese alternativa ($H_1$):** O valor gasto por pedido é diferente entre clientes com cupom e sem cupom ($lpha = 0,05$).
+- **Resultados descritivos e testes:**
+  - **Com cupom ($n = 159$):** média de **R$ 73,66** e mediana de **R$ 72,83**.
+  - **Sem cupom ($n = 291$):** média de **R$ 67,85** e mediana de **R$ 68,01**.
+  - **Teste *t* de Welch:** `valor-p = 0.0067` (`valor-p < 0,05`).
+  - **Teste de Mann-Whitney U:** `valor-p = 0.0202` (`valor-p < 0,05`).
+- **Interpretação do valor-p:** Como o valor-p ficou abaixo de `0,05` nos dois testes, rejeitamos $H_0$: há evidência estatística de diferença no valor por pedido entre os grupos (clientes com cupom registraram valores médios e medianos maiores nesta base).
+
+---
+
+## 6. Conclusões
+- Concentrar capacidade de cozinha e logística nos fins de semana (especialmente sexta, sábado e domingo) e planejar menor escala às segundas-feiras otimiza a operação.
+- Combinar categorias de alto giro (*Lanches*) com categorias de maior receita total (*Pizzas*) ajuda a estruturar ofertas e estoque.
+- O uso de cupom está associado a pedidos de maior valor na base analisada, mas o uso de cupons deve sempre ser avaliado junto à margem líquida após o desconto.
+
+---
+
+## 7. Reflexão e Divisão de Trabalho (50% / 50%)
+- **Python vs. Planilha:** Com `pandas`, `numpy`, `matplotlib` e `scipy`, a limpeza dos dados, as agregações, os gráficos e os testes de hipótese ficam reproduzíveis em código, evitando edições manuais na base bruta e permitindo reexecutar tudo do início ao fim com um clique.
+- **Divisão de trabalho (50% Ana Clara Araújo / 50% Renato da Fonseca Oliveira):**
+  - **Ana Clara Araújo (50%):** Definição das perguntas de negócio, preparação e limpeza dos dados (tratamento de duplicatas e valores ausentes), análise de dias da semana e categorias, elaboração das conclusões de negócio e revisão da documentação no `README.md`.
+  - **Renato da Fonseca Oliveira (50%):** Carregamento e validação da base original, implementação das análises estatísticas e do teste de hipótese (teste *t* de Welch e Mann-Whitney), construção das visualizações gráficas no notebook, validação da execução completa ("Reiniciar e executar tudo") e organização/versionamento no GitHub.
+
+---
+
+## 8. Como Executar o Notebook
 ```bash
 pip install pandas numpy matplotlib scipy jupyter
 jupyter notebook analise_perguntas_python.ipynb
 ```
-*(Antes de entregar, execute **Reiniciar e executar tudo** para garantir que todas as células rodem do início ao fim sem erros.)*
+Antes da entrega final, utilize **"Reiniciar e executar tudo"** para garantir que todas as células sejam executadas em sequência sem erros, lendo a base com caminho relativo `dados/pedidos_delivery.csv`.
